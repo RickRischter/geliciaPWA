@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Gelícia • Cardápio de geladinhos</title>
+  <script>if (location.protocol === 'file:') location.replace('Gelicia.html')</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<noscript>
+  <style>header, main {display:none}</style>
+  <article>Para usar o Gelícia, salve Gelicia.html no celular. No aplicativo Arquivos, procure o arquivo e escolha “Abrir com” → navegador com JavaScript ativado.</article>
+</noscript>
+<header><div class="wrap bar">
+  <div class="brand"><img src="icon-192.png" alt="">Gelícia</div>
+  <nav aria-label="Principal">
+    <button data-page="menu" aria-current="page"><i data-icon="list"></i>Cardápio</button>
+    <button data-page="history"><i data-icon="clock"></i>Histórico</button>
+    <button data-page="catalog"><i data-icon="ice"></i>Sabores</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="menu">
+    <div class="heading">
+      <h1>Cardápio do dia</h1>
+      <button id="reuse" hidden><i data-icon="clock"></i>Usar último</button>
+    </div>
+    <div id="choices"></div>
+    <button id="generate" class="primary" disabled>Gerar cartaz</button>
+  </section>
+  <section id="preview" hidden>
+    <aside>
+      <div class="row">
+        <button id="back">← Editar sabores</button>
+        <button id="zoom" aria-label="Ampliar cartaz"><i data-icon="expand"></i>Ampliar</button>
+      </div>
+      <div class="paper"><img id="jpeg" alt="Cartaz com os sabores selecionados"></div>
+      <div class="actions">
+        <button id="share" class="primary"><i data-icon="share"></i>Compartilhar</button>
+        <a id="download" download><i data-icon="download"></i>Baixar</a>
+      </div>
+      <p id="help" role="status" hidden></p>
+      <button id="save"><i data-icon="save"></i>Salvar no histórico</button>
+    </aside>
+  </section>
+  <section id="history" hidden>
+    <div class="heading"><h1>Histórico</h1><input type="search" placeholder="Buscar data ou sabor" aria-label="Buscar data ou sabor"></div>
+    <p>Os últimos 10 cardápios ficam salvos neste navegador.</p>
+    <div id="entries"></div>
+  </section>
+  <section id="catalog" hidden>
+    <div class="heading"><h1>Sabores</h1><button id="restore">Restaurar originais</button></div>
+    <div id="editors"></div>
+  </section>
+</main>
+<dialog><button id="close" aria-label="Fechar">×</button><img alt="Cartaz ampliado"></dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>
